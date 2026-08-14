@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>آلة الزمن ⏳</title>
+
+    <link rel="stylesheet" href="style-arabic.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- خلفية النجوم -->
+    <div class="stars"></div>
+
+
+    <!-- شريط التنقل -->
+    <header>
+
+        <nav>
+
+            <h2 class="logo">
+                آلة الزمن ⏳
+            </h2>
+
+            <ul>
+
+                <li>
+                    <a href="#home">الرئيسية</a>
+                </li>
+
+                <li>
+                    <a href="#future">المستقبل</a>
+                </li>
+
+                <li>
+                    <a href="#discover">اكتشف</a>
+                </li>
+
+                <li>
+                    <a href="#about">عن المشروع</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- الصفحة الرئيسية -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="small-title">
+                مستعد للسفر عبر الزمن؟
+            </span>
+
+            <h1>
+                آلة الزمن
+            </h1>
+
+            <p>
+                اختر السنة التي تريد السفر إليها،
+                واكتشف كيف يمكن أن تبدو المدن
+                والتكنولوجيا والمواصلات والفضاء في المستقبل.
+            </p>
+
+            <a href="#future" class="btn">
+                ابدأ الرحلة 🚀
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- آلة الزمن -->
+    <section class="time-machine" id="future">
+
+        <div class="time-container">
+
+            <span class="section-label">
+                آلة الزمن
+            </span>
+
+            <h2>
+                إلى أي سنة تريد السفر؟
+            </h2>
+
+            <div class="year-display">
+
+                <span id="year">
+                    2026
+                </span>
+
+            </div>
+
+
+            <!-- شريط السنوات -->
+
+            <div class="slider-container">
+
+                <input
+                    type="range"
+                    id="yearSlider"
+                    min="2026"
+                    max="2100"
+                    value="2026"
+                    step="1"
+                >
+
+                <div class="slider-years">
+
+                    <span>2026</span>
+                    <span>2040</span>
+                    <span>2060</span>
+                    <span>2080</span>
+                    <span>2100</span>
+
+                </div>
+
+            </div>
+
+
+            <p class="era" id="era">
+                الحاضر
+            </p>
+
+
+            <button id="travelBtn" class="travel-btn">
+                سافر الآن 🚀
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- المستقبل -->
+    <section class="discover" id="discover">
+
+        <div class="section-heading">
+
+            <span>
+                اكتشف المستقبل
+            </span>
+
+            <h2>
+                كيف سيكون العالم؟
+            </h2>
+
+            <p>
+                حرّك شريط الزمن وشاهد كيف يمكن أن تتغير
+                جوانب مختلفة من حياتنا.
+            </p>
+
+        </div>
+
+
+        <div class="future-grid">
+
+
+            <!-- المدن -->
+
+            <div class="future-card" data-type="cities">
+
+                <div class="icon">
+                    🏙️
+                </div>
+
+                <h3>
+                    المدن
+                </h3>
+
+                <p id="cityText">
+                    المدن الحديثة تتطور باستمرار
+                    باستخدام التكنولوجيا والطاقة النظيفة.
+                </p>
+
+                <button class="details-btn">
+                    اكتشف المزيد →
+                </button>
+
+            </div>
+
+
+            <!-- التكنولوجيا -->
+
+            <div class="future-card" data-type="technology">
+
+                <div class="icon">
+                    🤖
+                </div>
+
+                <h3>
+                    التكنولوجيا
+                </h3>
+
+                <p id="techText">
+                    الذكاء الاصطناعي أصبح جزءًا مهمًا
+                    من حياتنا اليومية.
+                </p>
+
+                <button class="details-btn">
+                    اكتشف المزيد →
+                </button>
+
+            </div>
+
+
+            <!-- المواصلات -->
+
+            <div class="future-card" data-type="transport">
+
+                <div class="icon">
+                    🚗
+                </div>
+
+                <h3>
+                    المواصلات
+                </h3>
+
+                <p id="transportText">
+                    السيارات الكهربائية والأنظمة
+                    ذاتية القيادة تغير طريقة السفر.
+                </p>
+
+                <button class="details-btn">
+                    اكتشف المزيد →
+                </button>
+
+            </div>
+
+
+            <!-- الفضاء -->
+
+            <div class="future-card" data-type="space">
+
+                <div class="icon">
+                    🚀
+                </div>
+
+                <h3>
+                    الفضاء
+                </h3>
+
+                <p id="spaceText">
+                    قد يصبح السفر خارج الأرض
+                    جزءًا من مستقبل البشرية.
+                </p>
+
+                <button class="details-btn">
+                    اكتشف المزيد →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- قسم المدن -->
+
+    <section class="detail-section" id="cities">
+
+        <div class="detail-content">
+
+            <span>
+                01 — مدن المستقبل
+            </span>
+
+            <h2>
+                المدن الذكية 🏙️
+            </h2>
+
+            <p>
+                يمكن لمدن المستقبل استخدام الذكاء الاصطناعي
+                لإدارة حركة المرور والطاقة والمباني
+                والخدمات العامة بشكل تلقائي.
+            </p>
+
+            <a href="#technology" class="next-btn">
+                التالي: التكنولوجيا →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- قسم التكنولوجيا -->
+
+    <section class="detail-section" id="technology">
+
+        <div class="detail-content">
+
+            <span>
+                02 — تكنولوجيا المستقبل
+            </span>
+
+            <h2>
+                الذكاء الاصطناعي 🤖
+            </h2>
+
+            <p>
+                يمكن للذكاء الاصطناعي والروبوتات المتطورة
+                أن تصبح جزءًا أساسيًا من الحياة اليومية
+                والتعليم والعلوم والعمل.
+            </p>
+
+            <a href="#transport" class="next-btn">
+                التالي: المواصلات →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- قسم المواصلات -->
+
+    <section class="detail-section" id="transport">
+
+        <div class="detail-content">
+
+            <span>
+                03 — مواصلات المستقبل
+            </span>
+
+            <h2>
+                مستقبل السفر 🚗
+            </h2>
+
+            <p>
+                يمكن للسيارات الكهربائية ذاتية القيادة
+                وأنظمة النقل فائقة السرعة أن تغير
+                طريقة سفر البشر حول العالم.
+            </p>
+
+            <a href="#space" class="next-btn">
+                التالي: الفضاء →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- قسم الفضاء -->
+
+    <section class="detail-section" id="space">
+
+        <div class="detail-content">
+
+            <span>
+                04 — مستقبل الفضاء
+            </span>
+
+            <h2>
+                البشرية خارج الأرض 🚀
+            </h2>
+
+            <p>
+                قد يتمكن البشر من إنشاء مستعمرات دائمة
+                على القمر والمريخ واستكشاف أجزاء أعمق
+                من النظام الشمسي.
+            </p>
+
+            <a href="#about" class="next-btn">
+                التالي: عن المشروع →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- عن المشروع -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <span>
+                عن المشروع
+            </span>
+
+            <h2>
+                ماذا لو استطعنا السفر عبر الزمن؟ ⏳
+            </h2>
+
+            <p>
+                هذا المشروع عبارة عن تجربة تفاعلية
+                تسمح لك باستكشاف تصور مستقبلي للعالم
+                من خلال اختيار سنوات مختلفة.
+            </p>
+
+            <a href="#home" class="next-btn">
+                ↑ العودة إلى البداية
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- النافذة التفاعلية -->
+
+    <div class="info-modal" id="infoModal">
+
+        <div class="modal-box">
+
+            <button
+                class="close-modal"
+                id="closeModal">
+                ×
+            </button>
+
+            <div
+                class="modal-icon"
+                id="modalIcon">
+                🏙️
+            </div>
+
+            <p class="modal-year">
+                وجهة السفر:
+                <span id="modalYear">
+                    2026
+                </span>
+            </p>
+
+            <h2 id="modalTitle">
+                المدن
+            </h2>
+
+            <p id="modalDescription">
+                معلومات عن هذا الجزء من المستقبل.
+            </p>
+
+            <div class="modal-line"></div>
+
+            <p
+                class="modal-extra"
+                id="modalExtra">
+                اكتشف كيف يمكن أن تتغير حياتنا في المستقبل.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- الفوتر -->
+
+    <footer>
+
+        <h2>
+            آلة الزمن ⏳
+        </h2>
+
+        <p>
+            استكشف المستقبل... وتخيل المستحيل 🚀
+        </p>
+
+    </footer>
+
+
+    <script src="script-arabic.js"></script>
+
+</body>
+
+</html>

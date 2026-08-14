@@ -1,0 +1,917 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Cairo", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #03050b;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   النجوم
+========================= */
+
+.stars {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#4cc9ff 1px, transparent 1px),
+        radial-gradient(#ffffff 2px, transparent 2px);
+
+    background-size:
+        120px 120px,
+        200px 200px,
+        300px 300px;
+
+    background-position:
+        0 0,
+        40px 60px,
+        100px 150px;
+
+    animation: starsMove 100s linear infinite;
+
+    z-index: -1;
+    opacity: .8;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-1000px);
+    }
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+
+    width: 100%;
+
+    background: rgba(3, 5, 11, .65);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    z-index: 1000;
+}
+
+nav {
+    width: 90%;
+    max-width: 1300px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 0;
+}
+
+.logo {
+    color: #4cc9ff;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 15px #4cc9ff;
+}
+
+nav ul {
+    display: flex;
+
+    list-style: none;
+
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #4cc9ff;
+
+    text-shadow:
+        0 0 15px #4cc9ff;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 120px 20px 60px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.small-title {
+    display: block;
+
+    color: #4cc9ff;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 70px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow:
+        0 0 20px #4cc9ff,
+        0 0 50px #4cc9ff;
+}
+
+@keyframes titleGlow {
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+.hero-content > p:not(.small-title) {
+    max-width: 700px;
+
+    margin: auto;
+
+    margin-bottom: 40px;
+
+    color: #aeb7c8;
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn,
+.next-btn,
+.details-btn {
+    display: inline-block;
+
+    padding: 13px 30px;
+
+    border-radius: 50px;
+
+    border: 1px solid #4cc9ff;
+
+    background: rgba(76,201,255,.07);
+
+    color: #4cc9ff;
+
+    text-decoration: none;
+
+    transition: .4s;
+
+    cursor: pointer;
+}
+
+.btn:hover,
+.next-btn:hover,
+.details-btn:hover {
+    background: #4cc9ff;
+
+    color: #02040d;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 25px #4cc9ff,
+        0 0 60px rgba(76,201,255,.35);
+}
+
+
+/* =========================
+   TIME MACHINE
+========================= */
+
+.time-machine {
+    min-height: 100vh;
+
+    padding: 120px 8%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.time-container {
+    width: 900px;
+    max-width: 100%;
+}
+
+.section-label {
+    color: #4cc9ff;
+
+    letter-spacing: 3px;
+
+    font-size: 14px;
+}
+
+.time-container h2 {
+    font-size: clamp(35px, 5vw, 60px);
+
+    margin: 20px 0 45px;
+}
+
+
+/* السنة */
+
+.year-display {
+    margin-bottom: 40px;
+}
+
+.year-display span {
+    font-size: clamp(80px, 15vw, 160px);
+
+    font-weight: 800;
+
+    color: #4cc9ff;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 20px #4cc9ff,
+        0 0 60px rgba(76,201,255,.5);
+}
+
+
+/* Slider */
+
+.slider-container {
+    width: 100%;
+
+    margin: auto;
+}
+
+#yearSlider {
+    width: 100%;
+
+    height: 8px;
+
+    appearance: none;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4cc9ff,
+            #7c3aed
+        );
+}
+
+#yearSlider::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 3px solid #4cc9ff;
+
+    box-shadow:
+        0 0 20px #4cc9ff;
+
+    cursor: pointer;
+}
+
+.slider-years {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 15px;
+
+    color: #737d8f;
+
+    font-size: 13px;
+}
+
+.era {
+    margin-top: 35px;
+
+    color: #4cc9ff;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+.travel-btn {
+    margin-top: 30px;
+
+    padding: 15px 40px;
+
+    border: 1px solid #4cc9ff;
+
+    border-radius: 50px;
+
+    background: #0799e6;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-family: "Cairo", sans-serif;
+
+    cursor: pointer;
+
+    transition: .4s;
+}
+
+.travel-btn:hover {
+    background: #19baff;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 30px #4cc9ff;
+}
+
+
+/* =========================
+   DISCOVER
+========================= */
+
+.discover {
+    padding: 120px 8%;
+}
+
+.section-heading {
+    max-width: 800px;
+
+    margin: auto;
+
+    text-align: center;
+
+    margin-bottom: 70px;
+}
+
+.section-heading > span {
+    color: #4cc9ff;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(40px, 6vw, 70px);
+
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #aeb7c8;
+
+    line-height: 2;
+
+    font-size: 17px;
+}
+
+
+/* =========================
+   FUTURE CARDS
+========================= */
+
+.future-grid {
+    max-width: 1300px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+.future-card {
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111827,
+            #050811
+        );
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 25px;
+
+    transition: .5s;
+}
+
+.future-card:hover {
+    transform:
+        translateY(-12px)
+        scale(1.03);
+
+    border-color: #4cc9ff;
+
+    box-shadow:
+        0 0 30px rgba(76,201,255,.25);
+}
+
+.icon {
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+    transition: .4s;
+}
+
+.future-card:hover .icon {
+    transform:
+        scale(1.2)
+        rotate(8deg);
+}
+
+.future-card h3 {
+    font-size: 25px;
+
+    margin-bottom: 15px;
+}
+
+.future-card p {
+    min-height: 110px;
+
+    color: #9faabd;
+
+    line-height: 1.9;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+}
+
+.details-btn {
+    font-size: 13px;
+
+    font-family: "Cairo", sans-serif;
+}
+
+
+/* =========================
+   DETAIL SECTIONS
+========================= */
+
+.detail-section {
+    min-height: 100vh;
+
+    padding: 120px 8%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    border-top:
+        1px solid
+        rgba(76,201,255,.12);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(76,201,255,.08),
+            transparent 55%
+        );
+}
+
+.detail-content {
+    max-width: 850px;
+}
+
+.detail-content > span {
+    color: #4cc9ff;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+}
+
+.detail-content h2 {
+    font-size: clamp(45px, 7vw, 85px);
+
+    margin: 25px 0;
+
+    text-shadow:
+        0 0 30px
+        rgba(76,201,255,.3);
+}
+
+.detail-content p {
+    color: #aeb7c8;
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    min-height: 80vh;
+
+    padding: 120px 8%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content > span {
+    color: #4cc9ff;
+
+    font-size: 14px;
+}
+
+.about-content h2 {
+    font-size: clamp(40px, 6vw, 70px);
+
+    margin: 20px 0;
+}
+
+.about-content p {
+    color: #aeb7c8;
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.info-modal {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,0,.78);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 5000;
+}
+
+.info-modal.show {
+    display: flex;
+
+    animation: modalFade .3s ease;
+}
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-box {
+    position: relative;
+
+    width: 600px;
+
+    max-width: 95%;
+
+    padding: 50px 40px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #101827,
+            #050811
+        );
+
+    border: 1px solid rgba(76,201,255,.5);
+
+    box-shadow:
+        0 0 40px rgba(76,201,255,.3);
+
+    animation: modalZoom .4s ease;
+}
+
+@keyframes modalZoom {
+    from {
+        transform: scale(.7);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 15px;
+    left: 20px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.close-modal:hover {
+    background: #ff3d6e;
+
+    box-shadow:
+        0 0 20px #ff3d6e;
+}
+
+.modal-icon {
+    font-size: 70px;
+
+    margin-bottom: 15px;
+}
+
+.modal-year {
+    color: #7c8798;
+
+    font-size: 13px;
+}
+
+.modal-year span {
+    color: #4cc9ff;
+
+    font-weight: 700;
+}
+
+.modal-box h2 {
+    font-size: 40px;
+
+    margin: 15px 0;
+
+    color: #4cc9ff;
+}
+
+#modalDescription {
+    color: #d5dce7;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+.modal-line {
+    width: 80px;
+
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: #4cc9ff;
+
+    box-shadow:
+        0 0 15px #4cc9ff;
+}
+
+.modal-extra {
+    color: #8f9aac;
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 50px 20px;
+
+    text-align: center;
+
+    background: #05080d;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.1);
+}
+
+footer h2 {
+    color: #4cc9ff;
+
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #777f8e;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .future-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    nav {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .future-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .future-card p {
+        min-height: auto;
+    }
+
+    .slider-years {
+        font-size: 10px;
+    }
+
+    .modal-box {
+        padding: 40px 25px;
+    }
+
+}
+/* تأثير ظهور العناصر */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* تأثير السفر عبر الزمن */
+
+body.time-travel {
+    animation: timeTravel .9s ease;
+}
+
+@keyframes timeTravel {
+
+    0% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(2.5);
+        transform: scale(1.01);
+    }
+
+    100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+}
